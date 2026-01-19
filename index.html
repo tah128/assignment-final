@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loving Homes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Additional styles for homepage */
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+    
+    .logo:before {
+      content: "🏠";
+      margin-right: 8px;
+      font-size: 24px;
+    }
+    
+    .hero-container {
+      background: linear-gradient(rgba(31, 42, 68, 0.85), rgba(31, 42, 68, 0.9)), 
+                  url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .hero-title {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    
+    .highlights-section {
+      padding: 60px 20px;
+      background: var(--light);
+    }
+    
+    .highlights-title {
+      text-align: center;
+      margin-bottom: 50px;
+      color: var(--navy);
+      font-size: 2.5rem;
+    }
+    
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .highlight-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    
+    .highlight-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .highlight-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--gray);
+    }
+    
+    .highlight-content {
+      padding: 25px;
+    }
+    
+    .highlight-title {
+      color: var(--navy);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    
+    .highlight-description {
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .testimonials-section {
+      padding: 80px 20px;
+      background: var(--navy);
+      color: white;
+    }
+    
+    .testimonials-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    
+    .testimonial-author {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: var(--gold);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .cta-button:hover {
+      background: #b5944a;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .highlights-title,
+      .testimonials-title {
+        font-size: 2rem;
+      }
+      
+      .highlights-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-container {
+        padding: 60px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+      
+      .highlight-card,
+      .testimonial-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo">Loving Homes</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-container">
+  <h1 class="hero-title">Dog Hotel & Resort</h1>
+  <p class="hero-subtitle">Premium boarding, daycare, and grooming with five-star care.</p>
+  <a href="contact.html" class="cta-button">Book Now</a>
+</div>
+
+<section class="highlights-section">
+  <h2 class="highlights-title">Featured Highlights</h2>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-image" style="background-image: url('https://images.unsplash.com/photo-1560743641-3914f2c45636?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="highlight-content">
+        <h3 class="highlight-title">Luxury Suites</h3>
+        <p class="highlight-description">Spacious suites with TVs, glass doors, and climate control for ultimate comfort.</p>
+      </div>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="highlight-image" style="background-image: url('https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="highlight-content">
+        <h3 class="highlight-title">Play Areas</h3>
+        <p class="highlight-description">Indoor and outdoor play yards with agility equipment and supervised playtime.</p>
+      </div>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="highlight-image" style="background-image: url('https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="highlight-content">
+        <h3 class="highlight-title">Spa Services</h3>
+        <p class="highlight-description">Professional grooming, bathing, and spa treatments for pampered pups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <h2 class="testimonials-title">What Pet Parents Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Amazing care. My dog never wants to leave."</p>
+      <div class="testimonial-author">Happy Customer</div>
+    </div>
+    
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Clean, modern, and truly luxurious."</p>
+      <div class="testimonial-author">Satisfied Client</div>
+    </div>
+    
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Friendly staff and safe playgroups."</p>
+      <div class="testimonial-author">Pet Parent</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>About Us</h2>
+  <p>Loving Homes is a premium dog hotel offering safe and fun stays for dogs. We provide luxury boarding, daycare, and grooming services with five-star care. Our facilities are designed to ensure your furry friends feel at home while enjoying the best amenities and attention.</p>
+  <a href="contact.html" class="cta-button" style="margin-top: 20px;">Contact Us</a>
+</section>
+
+<footer>
+  <p>© Loving Homes</p>
+</footer>
+</body>
+</html>

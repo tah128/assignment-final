@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Packages - Loving Homes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Additional styles for packages page */
+    .packages-hero {
+      background: linear-gradient(rgba(31, 42, 68, 0.9), rgba(31, 42, 68, 0.95)), 
+                  url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .packages-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    
+    .packages-hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .packages-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      color: var(--navy);
+      font-size: 2.5rem;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+      margin: 15px auto;
+    }
+    
+    .packages-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 60px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .package-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      border: 2px solid transparent;
+    }
+    
+    .package-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .package-card.premium {
+      border-color: var(--gold);
+      transform: scale(1.05);
+    }
+    
+    .package-card.premium:hover {
+      transform: scale(1.05) translateY(-10px);
+    }
+    
+    .package-header {
+      padding: 25px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    
+    .premium .package-header {
+      background: linear-gradient(135deg, var(--gold), #d4b369);
+    }
+    
+    .classic .package-header {
+      background: linear-gradient(135deg, var(--navy), #2f3b5f);
+    }
+    
+    .daycare .package-header {
+      background: linear-gradient(135deg, #4a5568, #718096);
+    }
+    
+    .custom .package-header {
+      background: linear-gradient(135deg, #805ad5, #9f7aea);
+    }
+    
+    .package-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    .package-name {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    
+    .package-price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .package-period {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    .package-content {
+      padding: 25px;
+    }
+    
+    .package-features {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+    
+    .package-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .package-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .package-features li:before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .package-button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+    
+    .package-button:hover {
+      background: #b5944a;
+    }
+    
+    .custom-package {
+      background: var(--light);
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 60px;
+      border: 2px dashed var(--gold);
+    }
+    
+    .custom-package h3 {
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    
+    .custom-package p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .custom-button {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    
+    .custom-button:hover {
+      background: #2f3b5f;
+      transform: translateY(-3px);
+    }
+    
+    .comparison-table {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      margin-top: 60px;
+    }
+    
+    .table-header {
+      background: var(--navy);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    
+    .table-content {
+      padding: 0;
+    }
+    
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--gray);
+    }
+    
+    .table-row:last-child {
+      border-bottom: none;
+    }
+    
+    .table-row.header {
+      background: var(--light);
+      font-weight: bold;
+      color: var(--navy);
+    }
+    
+    .table-cell {
+      text-align: center;
+      padding: 10px;
+    }
+    
+    .table-cell:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+    
+    .feature-icon {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .package-card.premium {
+        transform: scale(1);
+      }
+      
+      .package-card.premium:hover {
+        transform: translateY(-10px);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .packages-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .packages-hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .package-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .table-row {
+        grid-template-columns: 2fr repeat(4, 1fr);
+        font-size: 0.9rem;
+        padding: 15px 10px;
+      }
+      
+      .custom-package {
+        padding: 30px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .packages-hero {
+        padding: 60px 15px;
+      }
+      
+      .packages-hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .table-row {
+        grid-template-columns: 2fr repeat(4, 1fr);
+        font-size: 0.8rem;
+      }
+      
+      .feature-icon {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo">🏠 Loving Homes</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="packages-hero">
+  <h1>Choose Your Perfect Package</h1>
+  <p>Tailored care options to suit every dog's needs and every budget</p>
+</div>
+
+<section class="packages-section">
+  <h2 class="section-title">Our Service Packages</h2>
+  
+  <p class="packages-intro">
+    We offer flexible packages designed to provide the perfect balance of care, comfort, and fun for your furry friend. 
+    From day stays to extended luxury vacations, find the ideal option for your pet.
+  </p>
+  
+  <div class="package-grid">
+    <!-- Premium Package -->
+    <div class="package-card premium">
+      <div class="package-badge">Most Popular</div>
+      <div class="package-header">
+        <div class="package-name">Premium</div>
+        <div class="package-price">HK$680</div>
+        <div class="package-period">per day</div>
+      </div>
+      <div class="package-content">
+        <ul class="package-features">
+          <li>4 daily walks & play sessions</li>
+          <li>Private grass area access</li>
+          <li>Daily photo & video updates</li>
+          <li>Premium treats & gourmet meals</li>
+          <li>Webcam access to check anytime</li>
+          <li>Evening tuck-in service</li>
+          <li>Priority booking for holidays</li>
+        </ul>
+        <a href="contact.html" class="package-button">Book Premium</a>
+      </div>
+    </div>
+    
+    <!-- Classic Package -->
+    <div class="package-card classic">
+      <div class="package-header">
+        <div class="package-name">Classic</div>
+        <div class="package-price">HK$480</div>
+        <div class="package-period">per day</div>
+      </div>
+      <div class="package-content">
+        <ul class="package-features">
+          <li>3 daily walks & play sessions</li>
+          <li>Access to play barn</li>
+          <li>Zen zone relaxation time</li>
+          <li>Basic grooming included</li>
+          <li>Daily activity report</li>
+          <li>Group socialization sessions</li>
+          <li>Evening treat time</li>
+        </ul>
+        <a href="contact.html" class="package-button">Book Classic</a>
+      </div>
+    </div>
+    
+    <!-- Day Package -->
+    <div class="package-card daycare">
+      <div class="package-header">
+        <div class="package-name">Day Care</div>
+        <div class="package-price">HK$280</div>
+        <div class="package-period">per day</div>
+      </div>
+      <div class="package-content">
+        <ul class="package-features">
+          <li>2 daily walks & play sessions</li>
+          <li>Agility track access</li>
+          <li>Sand pit play area</li>
+          <li>Supervised group play</li>
+          <li>Midday nap time</li>
+          <li>Basic obedience games</li>
+          <li>End-of-day report card</li>
+        </ul>
+        <a href="contact.html" class="package-button">Book Day Care</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="comparison-table">
+    <div class="table-header">Package Comparison</div>
+    <div class="table-content">
+      <div class="table-row header">
+        <div class="table-cell">Features</div>
+        <div class="table-cell">Day Care</div>
+        <div class="table-cell">Classic</div>
+        <div class="table-cell">Premium</div>
+      </div>
+      
+      <div class="table-row">
+        <div class="table-cell">
+          <span class="feature-icon">🚶</span>
+          Daily Walks
+        </div>
+        <div class="table-cell">2 walks</div>
+        <div class="table-cell">3 walks</div>
+        <div class="table-cell">4+ walks</div>
+      </div>
+      
+      <div class="table-row">
+        <div class="table-cell">
+          <span class="feature-icon">📱</span>
+          Daily Updates
+        </div>
+        <div class="table-cell">End-of-day report</div>
+        <div class="table-cell">Activity report</div>
+        <div class="table-cell">Photo & video updates</div>
+      </div>
+      
+      <div class="table-row">
+        <div class="table-cell">
+          <span class="feature-icon">🎾</span>
+          Play Areas
+        </div>
+        <div class="table-cell">Agility track & sand pit</div>
+        <div class="table-cell">Play barn & zen zone</div>
+        <div class="table-cell">Private grass area</div>
+      </div>
+      
+      <div class="table-row">
+        <div class="table-cell">
+          <span class="feature-icon">🛁</span>
+          Grooming
+        </div>
+        <div class="table-cell">-</div>
+        <div class="table-cell">Basic grooming</div>
+        <div class="table-cell">Premium spa treatments</div>
+      </div>
+      
+      <div class="table-row">
+        <div class="table-cell">
+          <span class="feature-icon">🎵</span>
+          Additional Services
+        </div>
+        <div class="table-cell">Group play & games</div>
+        <div class="table-cell">Socialization sessions</div>
+        <div class="table-cell">Webcam access & tuck-in</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="custom-package">
+    <h3>Need a Custom Package?</h3>
+    <p>Every dog is unique! We understand that some pets have special requirements, dietary needs, or require extra attention. Contact us to create a personalized package tailored specifically to your dog's needs.</p>
+    <a href="contact.html" class="custom-button">Request Custom Package</a>
+  </div>
+</section>
+
+<footer>
+  <p>© Loving Homes</p>
+</footer>
+</body>
+</html>
